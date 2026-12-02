@@ -1,0 +1,14 @@
+{
+  "records": [
+    {
+      "id": "vod-2946990063",
+      "title": "YaC Live: Яндекс в прямом эфире",
+      "display_date": "2 декабря 2026",
+      "date": "2026-12-02",
+      "group": "group-dec",
+      "chat_file": "stream-2026-12-02.json",
+      "statistics_status": "pending",
+      "feedback_status": "pending"
+    }
+  ]
+}

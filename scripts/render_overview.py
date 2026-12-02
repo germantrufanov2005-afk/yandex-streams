@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import re
 
-from dashboard_html import Parser, groups, cards
+from dashboard_html import Parser, groups, cards, pending_records
 from reconcile_dashboard import sentiment, percentages, pct
 from sync_statistics import collaboration_cards
 
@@ -33,6 +33,7 @@ def heading(kicker, title, description=''):
 def render(source):
     data = json.loads((ROOT / 'data/streams.json').read_text())
     records = data['records']
+    pending = pending_records()
     followers = data['channel_followers']
     followers_date = '.'.join(reversed(followers['as_of'].split('-')))
     followers_value = ('≈' if followers['approximate'] else '') + fmt(followers['value'])
@@ -52,14 +53,16 @@ def render(source):
     partner_views = combined - collab_own
     partner_share = rounded(partner_views / combined * 100) if combined else 0
     out = ['<div class="month-group active" id="group-overview">']
-    out += [heading('Апрель — ноябрь 2026', 'Результаты канала Яндекса', f'{len(records)} эфиров · показатели <strong>только нашего</strong> канала за весь период')]
+    out += [heading('Апрель — ноябрь 2026', 'Результаты канала Яндекса', f'{len(records)} эфиров с внесённой статистикой · показатели <strong>только нашего</strong> канала за весь период')]
     out += ['<div class="ov-kpis">',
-            metric('Эфиров', str(len(records)), 'апрель — ноябрь 2026'),
+            metric('Эфиров со статистикой' if pending else 'Эфиров', str(len(records)), 'апрель — ноябрь 2026'),
             metric('Просмотров', fmt(own('views')), 'на канале Яндекса'),
             metric('Часов просмотра', fmt(rounded(own('minutes') / 60)), f"{fmt(own('minutes'))} минут · округлено до часа"),
             metric('Средний онлайн', fmt(rounded(own('average') / len(records))), f'среднее по {len(records)} эфирам'),
             metric('Фолловеров на канале', followers_value, f'по данным команды на {followers_date}'), '</div>',
             '<p class="ov-footnote">Фолловеры — размер аудитории канала на указанную дату. Новые подписки за отдельные эфиры приведены на вкладках трансляций.</p>']
+    if pending:
+        out.append('<p class="ov-footnote">Для YaC Live 2 декабря доступен разбор чата на вкладке декабря. Статистика и обратная связь ожидаются; эфир пока не включён в суммарные показатели.</p>')
     out += ['<section class="ov-section" aria-labelledby="ov-collabs">',
             heading('Август — сентябрь 2026', '<span id="ov-collabs">Масштаб коллабораций</span>', 'Статистика совместных эфиров ведётся с августа 2026 года. Данные за более ранние эфиры постепенно дополняются.'),
             '<div class="ov-collab-kpis">',

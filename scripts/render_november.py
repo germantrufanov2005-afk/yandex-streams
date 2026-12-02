@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 import re
 
-from dashboard_html import groups
+from dashboard_html import groups, pending_records
 from reconcile_dashboard import percentages, pct, render_sentiment
 from sync_statistics import card, statistics, fmt
 
@@ -102,7 +102,7 @@ def render(source):
         assert source.count(marker) == 1
         source = source.replace(marker, marker + '  <button class="month-tab" onclick="switchMonth(\'nov\')">Ноябрь · 1 стрим</button>\n')
     source = re.sub(r'(onclick="switchMonth\(\'nov\'\)">)Ноябрь · \d+ стрим\w*', lambda m: m[1] + f'Ноябрь · {len(records)} стрима', source)
-    count = len(json.loads((ROOT / 'data/streams.json').read_text())['records'])
+    count = len(json.loads((ROOT / 'data/streams.json').read_text())['records']) + len(pending_records())
     return re.sub(r'Мониторинг Twitch-трансляций · \d+ стрим\w*', f'Мониторинг Twitch-трансляций · {count} стримов', source)
 
 

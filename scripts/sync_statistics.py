@@ -87,6 +87,8 @@ def reconcile(source):
     edits = []
     selected = set()
     for gid, group in groups(source).items():
+        if group.attrs.get('data-statistics-pending') == 'true':
+            continue
         streams = [p for p in group.find('panel') if 'Дата' in cards(p)]
         for panel in streams:
             record = by_date[cards(panel)['Дата']]

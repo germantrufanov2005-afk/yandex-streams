@@ -1,5 +1,10 @@
 from html.parser import HTMLParser
 from pathlib import Path
+import json
+
+def pending_records():
+ path=Path(__file__).resolve().parents[1]/'data/chat-only-streams.json'
+ return json.loads(path.read_text())['records'] if path.exists() else []
 class Node:
  def __init__(self,tag='',attrs=(),parent=None,start=0):self.tag=tag;self.attrs=dict(attrs);self.parent=parent;self.children=[];self.start=start;self.end=None
  def text(self):return ' '.join(' '.join(x.text() if isinstance(x,Node) else x for x in self.children).split())

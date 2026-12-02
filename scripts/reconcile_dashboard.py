@@ -78,6 +78,8 @@ def reconcile(source):
     edits = []
     stream_panels = []
     for key, group in groups(source).items():
+        if group.attrs.get('data-statistics-pending') == 'true':
+            continue
         panels = group.find('panel')
         streams = [p for p in panels if 'Дата' in cards(p)]
         stream_panels.extend(streams)
