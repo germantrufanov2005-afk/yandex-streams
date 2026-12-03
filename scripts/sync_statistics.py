@@ -54,7 +54,8 @@ def collaboration_cards(record):
 
 def statistics(record, date_card):
     collaboration = collaboration_cards(record)
-    own = [card(label + (' (наш канал)' if key == 'average' and collaboration else ''),
+    collaboration_peak = record.get('collaboration_statistics', {}).get('peak_viewers')
+    own = [card(label + (' (наш канал)' if (key == 'average' and collaboration) or (key == 'peak' and collaboration_peak) else ''),
                 fmt(record['own'][key]) + (' мин' if key == 'duration' else ''))
            for key, label in OWN_LABELS]
     co_streams = record.get('co_stream_views', [])
@@ -67,6 +68,8 @@ def statistics(record, date_card):
         own[0] = card('Просмотры (всего)', fmt(total), ' + '.join(breakdown))
     if record['show_chat_unique'] and record['own']['chat_unique'] is not None:
         own.append(card(record.get('chat_unique_label', 'Уник. зрители (чат)'), fmt(record['own']['chat_unique'])))
+    if collaboration_peak is not None:
+        own.append(card('Пиковый онлайн с коллаборациями', fmt(collaboration_peak), 'по отчёту Twitch', highlight=True))
     if collaboration:
         return ('<div class="section-label">Данные стрима</div>\n'
                 '<div class="cards">\n' + date_card + '\n' + '\n'.join(collaboration) + '\n</div>\n'

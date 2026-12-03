@@ -813,6 +813,33 @@
           "source": "Уточнение команды от 25.11.2026"
         }
       ]
+    },
+    {
+      "id": "sheet-row-43",
+      "group": "group-dec",
+      "display_date": "2 декабря 2026",
+      "sheet_date": "2026-12-02",
+      "sheet_row": 43,
+      "source_checked_on": "2026-12-03",
+      "title": "YaC Live: Яндекс в прямом эфире",
+      "own": {
+        "views": 306515,
+        "unique": 185216,
+        "chat_unique": 2379,
+        "minutes": 1670000,
+        "peak": 18198,
+        "duration": 360,
+        "follows": 3777,
+        "average": 4613
+      },
+      "show_chat_unique": true,
+      "chat_unique_label": "Авторов чата",
+      "historical_collaboration_cards": [],
+      "collaboration_statistics": {
+        "peak_viewers": 28528,
+        "scope": "with_collaborations",
+        "source": "Отчёт Twitch, предоставленный командой 03.12.2026"
+      }
     }
   ],
   "channel_followers": {

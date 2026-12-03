@@ -196,10 +196,11 @@
       #group-overview .ov-best .ov-label { min-height:0; }
       #group-overview .ov-chart { padding:18px 10px; }
       #group-overview .ov-chart h3 { padding-left:4px; }
-      #group-overview .ov-bars { gap:4px; }
-      #group-overview .ov-bar-value { font-size:9px; }
-      #group-overview .ov-bar-month { font-size:9px; }
-      #group-overview .ov-bar-count { font-size:9px; }
+      #group-overview .ov-bars { gap:8px; overflow-x:auto; padding-bottom:6px; overscroll-behavior-x:contain; }
+      #group-overview .ov-bar { flex:0 0 52px; min-width:52px; }
+      #group-overview .ov-bar-value { font-size:10px; }
+      #group-overview .ov-bar-month { font-size:10px; }
+      #group-overview .ov-bar-count { font-size:10px; }
       #group-overview .ov-sentiment { padding:20px; gap:26px; }
     }
   </style>
@@ -226,21 +227,20 @@
   <button class="month-tab" onclick="switchMonth('sep')">Сентябрь · 5 стримов</button>
   <button class="month-tab" onclick="switchMonth('oct')">Октябрь · 1 стрим</button>
   <button class="month-tab" onclick="switchMonth('nov')">Ноябрь · 2 стрима</button>
-  <button class="month-tab" onclick="switchMonth('dec')">Декабрь · разбор чата</button>
+  <button class="month-tab" onclick="switchMonth('dec')">Декабрь · 1 стрим</button>
 </div>
 
 <!-- ═══════════════ ОБЗОР ═══════════════ -->
 <div class="month-group active" id="group-overview">
-<div class="ov-heading"><div class="section-label">Апрель — ноябрь 2026</div><h2>Результаты канала Яндекса</h2><p>37 эфиров с внесённой статистикой · показатели <strong>только нашего</strong> канала за весь период</p></div>
+<div class="ov-heading"><div class="section-label">Апрель — декабрь 2026</div><h2>Результаты канала Яндекса</h2><p>38 эфиров с внесённой статистикой · показатели <strong>только нашего</strong> канала за весь период</p></div>
 <div class="ov-kpis">
-<div class="ov-metric"><div class="ov-label">Эфиров со статистикой</div><div class="ov-value">37</div><div class="ov-sub">апрель — ноябрь 2026</div></div>
-<div class="ov-metric"><div class="ov-label">Просмотров</div><div class="ov-value">1 193 819</div><div class="ov-sub">на канале Яндекса</div></div>
-<div class="ov-metric"><div class="ov-label">Часов просмотра</div><div class="ov-value">72 127</div><div class="ov-sub">4 327 623 минут · округлено до часа</div></div>
-<div class="ov-metric"><div class="ov-label">Средний онлайн</div><div class="ov-value">740</div><div class="ov-sub">среднее по 37 эфирам</div></div>
+<div class="ov-metric"><div class="ov-label">Эфиров</div><div class="ov-value">38</div><div class="ov-sub">апрель — декабрь 2026</div></div>
+<div class="ov-metric"><div class="ov-label">Просмотров</div><div class="ov-value">1 500 334</div><div class="ov-sub">на канале Яндекса</div></div>
+<div class="ov-metric"><div class="ov-label">Часов просмотра</div><div class="ov-value">99 960</div><div class="ov-sub">5 997 623 минут · округлено до часа</div></div>
+<div class="ov-metric"><div class="ov-label">Средний онлайн</div><div class="ov-value">842</div><div class="ov-sub">среднее по 38 эфирам</div></div>
 <div class="ov-metric"><div class="ov-label">Фолловеров на канале</div><div class="ov-value">≈24 527</div><div class="ov-sub">по данным команды на 23.10.2026</div></div>
 </div>
 <p class="ov-footnote">Фолловеры — размер аудитории канала на указанную дату. Новые подписки за отдельные эфиры приведены на вкладках трансляций.</p>
-<p class="ov-footnote">Для YaC Live 2 декабря доступен разбор чата на вкладке декабря. Статистика и обратная связь ожидаются; эфир пока не включён в суммарные показатели.</p>
 <section class="ov-section" aria-labelledby="ov-collabs">
 <div class="ov-heading"><div class="section-label">Август — сентябрь 2026</div><h2><span id="ov-collabs">Масштаб коллабораций</span></h2><p>Статистика совместных эфиров ведётся с августа 2026 года. Данные за более ранние эфиры постепенно дополняются.</p></div>
 <div class="ov-collab-kpis">
@@ -263,27 +263,29 @@
 <button type="button" class="ov-bar" onclick="switchMonth('sep')" aria-label="Сентябрь: 30 260 просмотров, эфиров: 5. Открыть месяц" title="Сентябрь: 30 260 просмотров, эфиров: 5"><span class="ov-bar-value">30 260</span><span class="ov-bar-area"><span class="ov-bar-fill" style="height:8.66%"></span></span><span class="ov-bar-month">Сентябрь</span><span class="ov-bar-count">5 эф.</span></button>
 <button type="button" class="ov-bar" onclick="switchMonth('oct')" aria-label="Октябрь: 8 825 просмотров, эфиров: 1. Открыть месяц" title="Октябрь: 8 825 просмотров, эфиров: 1"><span class="ov-bar-value">8 825</span><span class="ov-bar-area"><span class="ov-bar-fill" style="height:2.53%"></span></span><span class="ov-bar-month">Октябрь</span><span class="ov-bar-count">1 эф.</span></button>
 <button type="button" class="ov-bar" onclick="switchMonth('nov')" aria-label="Ноябрь: 44 735 просмотров, эфиров: 2. Открыть месяц" title="Ноябрь: 44 735 просмотров, эфиров: 2"><span class="ov-bar-value">44 735</span><span class="ov-bar-area"><span class="ov-bar-fill" style="height:12.81%"></span></span><span class="ov-bar-month">Ноябрь</span><span class="ov-bar-count">2 эф.</span></button>
+<button type="button" class="ov-bar" onclick="switchMonth('dec')" aria-label="Декабрь: 306 515 просмотров, эфиров: 1. Открыть месяц" title="Декабрь: 306 515 просмотров, эфиров: 1"><span class="ov-bar-value">306 515</span><span class="ov-bar-area"><span class="ov-bar-fill" style="height:87.74%"></span></span><span class="ov-bar-month">Декабрь</span><span class="ov-bar-count">1 эф.</span></button>
 </div></div>
 <div class="ov-chart"><h3>Средний онлайн</h3><div class="ov-bars" role="group" aria-label="Средний онлайн по месяцам">
-<button type="button" class="ov-bar" onclick="switchMonth('apr')" aria-label="Апрель: 1 205 зрителей, эфиров: 4. Открыть месяц" title="Апрель: 1 205 зрителей, эфиров: 4"><span class="ov-bar-value">1 205</span><span class="ov-bar-area"><span class="ov-bar-fill" style="height:94.66%"></span></span><span class="ov-bar-month">Апрель</span><span class="ov-bar-count">4 эф.</span></button>
-<button type="button" class="ov-bar" onclick="switchMonth('may')" aria-label="Май: 1 273 зрителей, эфиров: 4. Открыть месяц" title="Май: 1 273 зрителей, эфиров: 4"><span class="ov-bar-value">1 273</span><span class="ov-bar-area"><span class="ov-bar-fill" style="height:100.00%"></span></span><span class="ov-bar-month">Май</span><span class="ov-bar-count">4 эф.</span></button>
-<button type="button" class="ov-bar" onclick="switchMonth('jun')" aria-label="Июнь: 838 зрителей, эфиров: 7. Открыть месяц" title="Июнь: 838 зрителей, эфиров: 7"><span class="ov-bar-value">838</span><span class="ov-bar-area"><span class="ov-bar-fill" style="height:65.83%"></span></span><span class="ov-bar-month">Июнь</span><span class="ov-bar-count">7 эф.</span></button>
-<button type="button" class="ov-bar" onclick="switchMonth('jul')" aria-label="Июль: 469 зрителей, эфиров: 5. Открыть месяц" title="Июль: 469 зрителей, эфиров: 5"><span class="ov-bar-value">469</span><span class="ov-bar-area"><span class="ov-bar-fill" style="height:36.84%"></span></span><span class="ov-bar-month">Июль</span><span class="ov-bar-count">5 эф.</span></button>
-<button type="button" class="ov-bar" onclick="switchMonth('aug')" aria-label="Август: 276 зрителей, эфиров: 9. Открыть месяц" title="Август: 276 зрителей, эфиров: 9"><span class="ov-bar-value">276</span><span class="ov-bar-area"><span class="ov-bar-fill" style="height:21.68%"></span></span><span class="ov-bar-month">Август</span><span class="ov-bar-count">9 эф.</span></button>
-<button type="button" class="ov-bar" onclick="switchMonth('sep')" aria-label="Сентябрь: 189 зрителей, эфиров: 5. Открыть месяц" title="Сентябрь: 189 зрителей, эфиров: 5"><span class="ov-bar-value">189</span><span class="ov-bar-area"><span class="ov-bar-fill" style="height:14.85%"></span></span><span class="ov-bar-month">Сентябрь</span><span class="ov-bar-count">5 эф.</span></button>
-<button type="button" class="ov-bar" onclick="switchMonth('oct')" aria-label="Октябрь: 324 зрителей, эфиров: 1. Открыть месяц" title="Октябрь: 324 зрителей, эфиров: 1"><span class="ov-bar-value">324</span><span class="ov-bar-area"><span class="ov-bar-fill" style="height:25.45%"></span></span><span class="ov-bar-month">Октябрь</span><span class="ov-bar-count">1 эф.</span></button>
-<button type="button" class="ov-bar" onclick="switchMonth('nov')" aria-label="Ноябрь: 1 213 зрителей, эфиров: 2. Открыть месяц" title="Ноябрь: 1 213 зрителей, эфиров: 2"><span class="ov-bar-value">1 213</span><span class="ov-bar-area"><span class="ov-bar-fill" style="height:95.29%"></span></span><span class="ov-bar-month">Ноябрь</span><span class="ov-bar-count">2 эф.</span></button>
+<button type="button" class="ov-bar" onclick="switchMonth('apr')" aria-label="Апрель: 1 205 зрителей, эфиров: 4. Открыть месяц" title="Апрель: 1 205 зрителей, эфиров: 4"><span class="ov-bar-value">1 205</span><span class="ov-bar-area"><span class="ov-bar-fill" style="height:26.12%"></span></span><span class="ov-bar-month">Апрель</span><span class="ov-bar-count">4 эф.</span></button>
+<button type="button" class="ov-bar" onclick="switchMonth('may')" aria-label="Май: 1 273 зрителей, эфиров: 4. Открыть месяц" title="Май: 1 273 зрителей, эфиров: 4"><span class="ov-bar-value">1 273</span><span class="ov-bar-area"><span class="ov-bar-fill" style="height:27.60%"></span></span><span class="ov-bar-month">Май</span><span class="ov-bar-count">4 эф.</span></button>
+<button type="button" class="ov-bar" onclick="switchMonth('jun')" aria-label="Июнь: 838 зрителей, эфиров: 7. Открыть месяц" title="Июнь: 838 зрителей, эфиров: 7"><span class="ov-bar-value">838</span><span class="ov-bar-area"><span class="ov-bar-fill" style="height:18.17%"></span></span><span class="ov-bar-month">Июнь</span><span class="ov-bar-count">7 эф.</span></button>
+<button type="button" class="ov-bar" onclick="switchMonth('jul')" aria-label="Июль: 469 зрителей, эфиров: 5. Открыть месяц" title="Июль: 469 зрителей, эфиров: 5"><span class="ov-bar-value">469</span><span class="ov-bar-area"><span class="ov-bar-fill" style="height:10.17%"></span></span><span class="ov-bar-month">Июль</span><span class="ov-bar-count">5 эф.</span></button>
+<button type="button" class="ov-bar" onclick="switchMonth('aug')" aria-label="Август: 276 зрителей, эфиров: 9. Открыть месяц" title="Август: 276 зрителей, эфиров: 9"><span class="ov-bar-value">276</span><span class="ov-bar-area"><span class="ov-bar-fill" style="height:5.98%"></span></span><span class="ov-bar-month">Август</span><span class="ov-bar-count">9 эф.</span></button>
+<button type="button" class="ov-bar" onclick="switchMonth('sep')" aria-label="Сентябрь: 189 зрителей, эфиров: 5. Открыть месяц" title="Сентябрь: 189 зрителей, эфиров: 5"><span class="ov-bar-value">189</span><span class="ov-bar-area"><span class="ov-bar-fill" style="height:4.10%"></span></span><span class="ov-bar-month">Сентябрь</span><span class="ov-bar-count">5 эф.</span></button>
+<button type="button" class="ov-bar" onclick="switchMonth('oct')" aria-label="Октябрь: 324 зрителей, эфиров: 1. Открыть месяц" title="Октябрь: 324 зрителей, эфиров: 1"><span class="ov-bar-value">324</span><span class="ov-bar-area"><span class="ov-bar-fill" style="height:7.02%"></span></span><span class="ov-bar-month">Октябрь</span><span class="ov-bar-count">1 эф.</span></button>
+<button type="button" class="ov-bar" onclick="switchMonth('nov')" aria-label="Ноябрь: 1 213 зрителей, эфиров: 2. Открыть месяц" title="Ноябрь: 1 213 зрителей, эфиров: 2"><span class="ov-bar-value">1 213</span><span class="ov-bar-area"><span class="ov-bar-fill" style="height:26.30%"></span></span><span class="ov-bar-month">Ноябрь</span><span class="ov-bar-count">2 эф.</span></button>
+<button type="button" class="ov-bar" onclick="switchMonth('dec')" aria-label="Декабрь: 4 613 зрителей, эфиров: 1. Открыть месяц" title="Декабрь: 4 613 зрителей, эфиров: 1"><span class="ov-bar-value">4 613</span><span class="ov-bar-area"><span class="ov-bar-fill" style="height:100.00%"></span></span><span class="ov-bar-month">Декабрь</span><span class="ov-bar-count">1 эф.</span></button>
 </div></div>
 </div><p class="ov-footnote">Просмотры суммируются. Средний онлайн рассчитан из средних значений эфиров в исходной таблице с весом по длительности каждого эфира. Число эфиров и длительность месяцев различаются.</p></section>
 <section class="ov-section" aria-labelledby="ov-best">
 <div class="ov-heading"><div class="section-label">Лидеры за весь период</div><h2><span id="ov-best">Лучшие эфиры</span></h2><p>По показателям нашего канала · нажмите на карточку, чтобы открыть эфир</p></div>
 <div class="ov-best-grid">
-<button type="button" class="ov-best" onclick="switchMonth('aug');switchTab('aug',2)"><span class="ov-label">Больше всего просмотров</span><span class="ov-value">96 511</span><span class="ov-sub">просмотров</span><span class="ov-best-title">Второй день The International</span><span class="ov-best-date">15 августа 2026</span><span class="ov-link">Открыть эфир ↗</span></button>
-<button type="button" class="ov-best" onclick="switchMonth('apr');switchTab('apr',2)"><span class="ov-label">Самый высокий пиковый онлайн</span><span class="ov-value">9 168</span><span class="ov-sub">зрителей одновременно</span><span class="ov-best-title">Вечеринка с Дипинсом</span><span class="ov-best-date">23 апреля 2026</span><span class="ov-link">Открыть эфир ↗</span></button>
+<button type="button" class="ov-best" onclick="switchMonth('dec');switchTab('dec',0)"><span class="ov-label">Больше всего просмотров</span><span class="ov-value">306 515</span><span class="ov-sub">просмотров</span><span class="ov-best-title">YaC Live: Яндекс в прямом эфире</span><span class="ov-best-date">2 декабря 2026</span><span class="ov-link">Открыть эфир ↗</span></button>
+<button type="button" class="ov-best" onclick="switchMonth('dec');switchTab('dec',0)"><span class="ov-label">Самый высокий пиковый онлайн</span><span class="ov-value">18 198</span><span class="ov-sub">зрителей одновременно</span><span class="ov-best-title">YaC Live: Яндекс в прямом эфире</span><span class="ov-best-date">2 декабря 2026</span><span class="ov-link">Открыть эфир ↗</span></button>
 <button type="button" class="ov-best" onclick="switchMonth('apr');switchTab('apr',2)"><span class="ov-label">Больше всего новых фолловеров</span><span class="ov-value">9 132</span><span class="ov-sub">новых фолловеров</span><span class="ov-best-title">Вечеринка с Дипинсом</span><span class="ov-best-date">23 апреля 2026</span><span class="ov-link">Открыть эфир ↗</span></button>
 </div></section>
 <section class="ov-section" aria-labelledby="ov-sentiment">
-<div class="ov-heading"><div class="section-label">Апрель — октябрь · общая реакция аудитории</div><h2><span id="ov-sentiment">Тональность чатов</span></h2><p>35 из 37 эфиров с аналитикой чата · ноябрьская реакция показана на вкладках эфиров</p></div>
+<div class="ov-heading"><div class="section-label">Апрель — октябрь · общая реакция аудитории</div><h2><span id="ov-sentiment">Тональность чатов</span></h2><p>36 из 38 эфиров с аналитикой чата · результаты ноября и декабря показаны на вкладках эфиров</p></div>
 <div class="ov-sentiment">
 <div class="ov-sentiment-bars">
 <div class="ov-sentiment-item"><div class="ov-sentiment-meta"><span style="color:var(--pos)">Позитив</span><span style="color:var(--muted);">~41,1%</span></div><div class="ov-sentiment-track"><div style="width:41.1%;height:100%;background:var(--pos)"></div></div></div>
@@ -4011,20 +4013,27 @@
 </div>
 </div>
 
-<div class="month-group" id="group-dec" data-statistics-pending="true">
+<div class="month-group" id="group-dec">
 <div class="stream-tabs">
 <button class="tab active" onclick="switchTab('dec',0)">2 декабря · YaC Live: Яндекс в прямом эфире</button>
 </div>
-<div class="panel active" data-chat-exact="true" data-chat-method="model-assisted">
-<div class="section-label">YaC Live · разбор чата</div>
+<div class="panel active" data-chat-exact="true" data-chat-method="positive-context">
+<div class="section-label">Данные стрима · канал Яндекса</div>
 <div class="cards">
-<div class="card"><div class="card-label">Дата эфира</div><div class="card-value accent" style="font-size:17px">2 декабря 2026</div><div class="card-sub">YaC Live: Яндекс в прямом эфире</div></div>
-<div class="card"><div class="card-label">Длительность записи</div><div class="card-value">5 ч 59 мин</div></div>
-<div class="card"><div class="card-label">Статистика эфира</div><div class="card-value">Ожидаем данные</div></div>
-<div class="card"><div class="card-label">Обратная связь</div><div class="card-value">Добавим позже</div></div>
+<div class="card"><div class="card-label">Дата</div><div class="card-value accent" style="font-size:17px">2 декабря 2026</div><div class="card-sub">YaC Live: Яндекс в прямом эфире</div></div>
+<div class="card"><div class="card-label">Просмотры</div><div class="card-value">306 515</div></div>
+<div class="card"><div class="card-label">Уникальные зрители</div><div class="card-value">185 216</div></div>
+<div class="card"><div class="card-label">Минут просмотра</div><div class="card-value">1 670 000</div></div>
+<div class="card"><div class="card-label">Макс. онлайн (наш канал)</div><div class="card-value">18 198</div></div>
+<div class="card"><div class="card-label">Средний онлайн</div><div class="card-value">4 613</div></div>
+<div class="card"><div class="card-label">Длительность</div><div class="card-value">360 мин</div></div>
+<div class="card"><div class="card-label">Новые фолловеры</div><div class="card-value">3 777</div></div>
+<div class="card"><div class="card-label">Авторов чата</div><div class="card-value">2 379</div></div>
+<div class="card highlight"><div class="card-label">Пиковый онлайн с коллаборациями</div><div class="card-value">28 528</div><div class="card-sub">по отчёту Twitch</div></div>
 </div>
-<div class="note"><strong>Пока только чат.</strong> Просмотры, уникальные зрители, онлайн, минуты просмотра и новые фолловеры ещё не внесены. Эфир не включён в сводные показатели канала. <a href="https://www.twitch.tv/videos/2946990063" target="_blank" rel="noopener noreferrer" style="color:var(--accent3)">Смотреть запись ↗</a></div>
-<div class="raids"><span class="raids-label">Рейды · по уведомлениям Twitch</span>
+<hr class="divider">
+<div class="note"><strong>YaC Live: Яндекс в прямом эфире.</strong> Продукты и технологии Яндекса, вопросы пользователей и открытый диалог с командами сервисов. <a href="https://www.twitch.tv/videos/2946990063" target="_blank" rel="noopener noreferrer" style="color:var(--accent3)">Смотреть запись ↗</a></div>
+<div class="raids"><span class="raids-label">Рейды · 14</span>
 <span class="raid-pill"><span class="raid-who">Terablade</span><span class="raid-num">703</span><span class="raid-time">1:20:18</span></span>
 <span class="raid-pill"><span class="raid-who">evikey</span><span class="raid-num">548</span><span class="raid-time">1:39:18</span></span>
 <span class="raid-pill"><span class="raid-who">QUICKHUNTIK</span><span class="raid-num">455</span><span class="raid-time">2:07:09</span></span>
@@ -4040,50 +4049,49 @@
 <span class="raid-pill"><span class="raid-who">drakeoffc</span><span class="raid-num">1 278</span><span class="raid-time">5:01:53</span></span>
 <span class="raid-pill"><span class="raid-who">T2x2</span><span class="raid-num">4 944</span><span class="raid-time">5:12:33</span></span>
 </div>
-<p class="statistics-note">Размер рейда — число участников по уведомлению Twitch; это не уникальный охват и не удержанная аудитория.</p>
+<p class="statistics-note">Сумма размеров рейдов по уведомлениям Twitch: 16 768. Это число не показывает уникальный приток или удержание.</p>
 <hr class="divider">
-<div class="section-label">Эмоциональная тональность · предварительная оценка</div>
-<div class="note"><strong>Статус анализа:</strong> Предварительная модельная оценка с дополнительной контекстной проверкой. Все сохранённые сообщения размечены локальной моделью RuBERT-tiny2; 1 380 кандидатов дополнительно проверены по тексту и соседним репликам. Это не сплошная ручная перепроверка всего чата. <strong>Помечено для уточнения: 1 064 сообщений.</strong></div>
+<div class="section-label">Тональность чата · с учётом положительного контекста</div>
 <div class="stats-row">
 <div class="stat-pill">Всего сообщений: <span>12 793</span></div>
-<div class="stat-pill">После фильтрации: <span>7 406</span></div>
-<div class="stat-pill">Исключено: <span>5 387</span></div>
+<div class="stat-pill">После фильтрации: <span>7 187</span></div>
+<div class="stat-pill">Исключено: <span>5 606</span></div>
 </div>
-<div class="note"><strong>Как считаем:</strong> Оцениваем эмоциональную тональность: похвалу, благодарность и поддержку относим к позитиву; явную критику и отрицательные реакции к негативу; вопросы, факты и предложения без выраженной оценки к нейтрали. Вовлечение отмечается отдельно и само по себе не увеличивает позитив.</div>
+<div class="note"><strong>Как считаем:</strong> Позитив включает похвалу, благодарность, поддержку участников, тёплые реакции и явно положительный контекст, в том числе внутри вопросов. Вопросы, факты, предложения и участие в заданиях без положительной оценки относятся к нейтрали. Явная критика и отрицательные реакции относятся к негативу.</div>
 <div class="sentiment-row">
   <div class="bar-group">
     <div class="bar-row">
-      <div class="bar-meta"><span class="lbl" style="color:var(--pos)">Позитив</span><span class="pct">≈3,5% · 259 сообщений</span></div>
-      <div class="bar-track"><div class="bar-fill pos" style="width:3.5%"></div></div>
+      <div class="bar-meta"><span class="lbl" style="color:var(--pos)">Позитив</span><span class="pct">≈5,2% · 370 сообщений</span></div>
+      <div class="bar-track"><div class="bar-fill pos" style="width:5.2%"></div></div>
     </div>
     <div class="bar-row">
-      <div class="bar-meta"><span class="lbl" style="color:var(--neu)">Нейтраль</span><span class="pct">≈92,9% · 6 879 сообщений</span></div>
-      <div class="bar-track"><div class="bar-fill neu" style="width:92.9%"></div></div>
+      <div class="bar-meta"><span class="lbl" style="color:var(--neu)">Нейтраль</span><span class="pct">≈87,6% · 6 299 сообщений</span></div>
+      <div class="bar-track"><div class="bar-fill neu" style="width:87.6%"></div></div>
     </div>
     <div class="bar-row">
-      <div class="bar-meta"><span class="lbl" style="color:var(--neg)">Негатив</span><span class="pct">≈3,6% · 268 сообщений</span></div>
-      <div class="bar-track"><div class="bar-fill neg" style="width:3.6%"></div></div>
+      <div class="bar-meta"><span class="lbl" style="color:var(--neg)">Негатив</span><span class="pct">≈7,2% · 518 сообщений</span></div>
+      <div class="bar-track"><div class="bar-fill neg" style="width:7.2%"></div></div>
     </div>
   </div>
   <div class="donut-wrap">
     <svg width="164" height="164" viewBox="0 0 164 164" role="img" aria-label="Оценка тональности сообщений">
       <circle cx="82" cy="82" r="56" fill="none" stroke="var(--surface2)" stroke-width="20"/>
-      <circle cx="82" cy="82" r="56" fill="none" stroke="var(--pos)" stroke-width="20" stroke-dasharray="12.32 339.54" stroke-dashoffset="-0.00" transform="rotate(-90 82 82)"/>
-      <circle cx="82" cy="82" r="56" fill="none" stroke="var(--neu)" stroke-width="20" stroke-dasharray="326.88 24.98" stroke-dashoffset="-12.32" transform="rotate(-90 82 82)"/>
-      <circle cx="82" cy="82" r="56" fill="none" stroke="var(--neg)" stroke-width="20" stroke-dasharray="12.67 339.19" stroke-dashoffset="-339.19" transform="rotate(-90 82 82)"/>
-      <text x="82" y="78" text-anchor="middle" class="donut-center-text">7 406</text>
+      <circle cx="82" cy="82" r="56" fill="none" stroke="var(--pos)" stroke-width="20" stroke-dasharray="18.30 333.56" stroke-dashoffset="-0.00" transform="rotate(-90 82 82)"/>
+      <circle cx="82" cy="82" r="56" fill="none" stroke="var(--neu)" stroke-width="20" stroke-dasharray="308.23 43.63" stroke-dashoffset="-18.30" transform="rotate(-90 82 82)"/>
+      <circle cx="82" cy="82" r="56" fill="none" stroke="var(--neg)" stroke-width="20" stroke-dasharray="25.33 326.52" stroke-dashoffset="-326.52" transform="rotate(-90 82 82)"/>
+      <text x="82" y="78" text-anchor="middle" class="donut-center-text">7 187</text>
       <text x="82" y="93" text-anchor="middle" class="donut-center-sub">сообщений</text>
     </svg>
     <div class="legend">
-      <div class="legend-item"><div class="legend-dot" style="background:var(--pos)"></div>Позитив — ≈3,5%</div>
-      <div class="legend-item"><div class="legend-dot" style="background:var(--neu)"></div>Нейтраль — ≈92,9%</div>
-      <div class="legend-item"><div class="legend-dot" style="background:var(--neg)"></div>Негатив — ≈3,6%</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--pos)"></div>Позитив — ≈5,2%</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--neu)"></div>Нейтраль — ≈87,6%</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--neg)"></div>Негатив — ≈7,2%</div>
     </div>
   </div>
 </div>
-<details class="note"><summary>Методика, очистка и ограничения</summary>
-<p>Исключены боты, системные события, ответы команды и сервисных аккаунтов, приветствия, сообщения только из эмоутов, ASCII-рисунки, бессодержательные повторы и фанатский флуд. Длинные точные повторы одного автора в пределах 20 минут не учитываются повторно; одинаковые содержательные мнения разных людей автоматически не удаляются.</p><p>Для 1 064 сохранённых сообщений требуется уточнение: низкая уверенность модели либо возможная ирония/смешанная оценка. Проценты отражают текущую разметку и могут измениться после полной контекстной проверки. Вопрос о проблеме, мат и шутка сами по себе не считаются негативом. Авторство и органичность одинаковых вопросов по тексту не устанавливались.</p>
-<p>Модель: <a href="https://huggingface.co/seara/rubert-tiny2-russian-sentiment" target="_blank" rel="noopener noreferrer" style="color:var(--accent3)">RuBERT-tiny2 Russian Sentiment</a>. Исходные сообщения и индивидуальная разметка хранятся локально.</p></details>
+<details class="note"><summary>Методика и ограничения анализа</summary>
+<p>Все сохранённые сообщения получили метки с помощью семантической модели; 4 318 сообщений дополнительно перепроверены по тексту. Положительный контекст учтён и в сообщениях, оформленных как вопросы.</p><p>Исключены боты, системные уведомления, ответы команды, отдельные приветствия, сообщения только из эмоутов и символов, бессодержательные повторы и массовый фанатский флуд. Содержательные мнения разных людей не удаляются только из-за совпадения текста.</p><p>Разметка предварительная: 51 неоднозначное сообщение отмечено для уточнения сарказма или смешанной оценки. Это не полный ручной просмотр видео и каждого сообщения. Мат, шутка и вопрос о проблеме сами по себе не определяют тональность.</p>
+</details>
 <div class="section-label">О чём писали</div>
 <div class="quotes-grid">
 <div class="q-card" style="padding-left:16px"><strong>ИИ и Алиса</strong><p>Возможности ИИ-агентов, режим «Действуй!», новые устройства, интеграции и сравнение с другими помощниками.</p></div>
@@ -4094,14 +4102,27 @@
 </div>
 <div class="section-label">Примеры сообщений</div>
 <div class="quotes-grid">
-<div class="q-card"><span class="q-badge pos">+</span>очень прикольный формат, респект команде<div class="q-source">оценка формата</div></div>
-<div class="q-card"><span class="q-badge pos">+</span>Как всегда на ваших стримах очень интересно 🤍<div class="q-source">интерес к содержанию</div></div>
+<div class="q-card"><span class="q-badge pos">+</span>я тут подтруниваю но стримчик душевный<div class="q-source">впечатление от эфира</div></div>
 <div class="q-card"><span class="q-badge pos">+</span>С вами 6 часов пролетело незаметно, спасибо!<div class="q-source">благодарность за эфир</div></div>
+<div class="q-card"><span class="q-badge pos">+</span>На день рождения смотрю ваш стрим, очень приятно провожу время.<div class="q-source">приятное время за просмотром</div></div>
+<div class="q-card"><span class="q-badge pos">+</span>алиса реально выручает, сколько ночей мы с ней болтали))))))<div class="q-source">положительный опыт с Алисой</div></div>
 <div class="q-card"><span class="q-badge neu">○</span>Сколько времени ровер может работать без подзарядки и как его заряжают?<div class="q-source">вопрос об автономности ровера</div></div>
+<div class="q-card"><span class="q-badge neu">○</span>будет ли персонализация, чтобы когда человек садился в роботакси, то включался его любимы плейлисти и его любимые настройки по температуре и т.п.?<div class="q-source">вопрос о персонализации роботакси</div></div>
 <div class="q-card"><span class="q-badge neg">−</span>Яндекс, звук ужасный<div class="q-source">качество звука</div></div>
 <div class="q-card"><span class="q-badge neg">−</span>Поддержка ужас<div class="q-source">оценка поддержки</div></div>
 </div>
-<div class="feedback"><div class="feedback-title">Обратная связь команды</div><p>Пока не добавлена. Разбор выше основан на чате зрителей.</p></div>
+<div class="feedback"><div class="feedback-title">Обратная связь команды</div>
+<p>Масштабное промо и 14 рейдов обеспечили большой приток аудитории. Команда отмечает активный диалог со зрителями и широкий охват продуктов Яндекса.</p>
+<p>Сильные стороны эфира: работа Ромы и Лены, динамичная подача и открытые ответы на сложные вопросы о восстановлении сервисов, работе поддержки и новых технологиях.</p>
+<p>Формат объединил демонстрацию продуктов и обсуждение реального опыта пользователей. Зрители задавали вопросы о Такси, роботакси, Алисе, Пине, Лавке, Пэе, Диске и других сервисах.</p>
+<p>Основная техническая проблема была со звуком: эхо, посторонние шумы и периодические сбои. Эти замечания встречаются и в сообщениях зрителей.</p>
+<p>По оценке команды, общий настрой чата был положительным. Количественная разметка отдельно учитывает вопросы без выраженной оценки, поэтому в ней преобладает нейтральная категория.</p>
+</div>
+<details class="note"><summary>Источники и сверка показателей</summary>
+<p>Статистика нашего канала взята из строки 43 таблицы команды. Пик с учётом коллабораций 28 528 указан в отчёте Twitch, предоставленном командой 3 декабря. Эти пики не суммируются.</p>
+<p>В таблице 2 379 авторов чата, в выгрузке 2 360 аккаунтов, включая ботов и команду. Причина разницы в 19 аккаунтов пока не установлена.</p>
+<p>В обратной связи указан средний онлайн коллаборации около 22 тысяч. Это оценка команды с другим охватом; средний онлайн нашего канала по таблице составляет 4 613.</p>
+</details>
 </div>
 </div>
 

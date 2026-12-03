@@ -11,7 +11,7 @@ from reconcile_dashboard import sentiment, percentages, pct
 from sync_statistics import collaboration_cards
 
 ROOT = Path(__file__).resolve().parents[1]
-MONTHS = {'apr': 'Апрель', 'may': 'Май', 'jun': 'Июнь', 'jul': 'Июль', 'aug': 'Август', 'sep': 'Сентябрь', 'oct': 'Октябрь', 'nov': 'Ноябрь'}
+MONTHS = {'apr': 'Апрель', 'may': 'Май', 'jun': 'Июнь', 'jul': 'Июль', 'aug': 'Август', 'sep': 'Сентябрь', 'oct': 'Октябрь', 'nov': 'Ноябрь', 'dec': 'Декабрь'}
 
 
 def fmt(n):
@@ -34,6 +34,8 @@ def render(source):
     data = json.loads((ROOT / 'data/streams.json').read_text())
     records = data['records']
     pending = pending_records()
+    last_month = MONTHS[records[-1]['group'].removeprefix('group-')].lower()
+    period = f'апрель — {last_month} 2026'
     followers = data['channel_followers']
     followers_date = '.'.join(reversed(followers['as_of'].split('-')))
     followers_value = ('≈' if followers['approximate'] else '') + fmt(followers['value'])
@@ -53,9 +55,9 @@ def render(source):
     partner_views = combined - collab_own
     partner_share = rounded(partner_views / combined * 100) if combined else 0
     out = ['<div class="month-group active" id="group-overview">']
-    out += [heading('Апрель — ноябрь 2026', 'Результаты канала Яндекса', f'{len(records)} эфиров с внесённой статистикой · показатели <strong>только нашего</strong> канала за весь период')]
+    out += [heading(period.capitalize(), 'Результаты канала Яндекса', f'{len(records)} эфиров с внесённой статистикой · показатели <strong>только нашего</strong> канала за весь период')]
     out += ['<div class="ov-kpis">',
-            metric('Эфиров со статистикой' if pending else 'Эфиров', str(len(records)), 'апрель — ноябрь 2026'),
+            metric('Эфиров со статистикой' if pending else 'Эфиров', str(len(records)), period),
             metric('Просмотров', fmt(own('views')), 'на канале Яндекса'),
             metric('Часов просмотра', fmt(rounded(own('minutes') / 60)), f"{fmt(own('minutes'))} минут · округлено до часа"),
             metric('Средний онлайн', fmt(rounded(own('average') / len(records))), f'среднее по {len(records)} эфирам'),
@@ -94,10 +96,11 @@ def render(source):
         out.append(f'<button type="button" class="ov-best" onclick="switchMonth(\'{month}\');switchTab(\'{month}\',{idx})"><span class="ov-label">{label}</span><span class="ov-value">{fmt(value)}</span><span class="ov-sub">{unit}</span><span class="ov-best-title">{escape(title)}</span><span class="ov-best-date">{winner["display_date"]}</span><span class="ov-link">Открыть эфир ↗</span></button>')
     out += ['</div></section>']
     streams = [p for gid,g in groups(source).items() if gid != 'group-overview' for p in g.find('panel') if 'Дата' in cards(p)]
-    with_chat = [p for p in streams if p.find('bar-meta') and p.attrs.get('data-chat-method') != 'positive-engagement']
-    engagement_streams = [p for p in streams if p.attrs.get('data-chat-method') == 'positive-engagement']
+    extended_methods = {'positive-engagement', 'positive-context'}
+    with_chat = [p for p in streams if p.find('bar-meta') and p.attrs.get('data-chat-method') not in extended_methods]
+    engagement_streams = [p for p in streams if p.attrs.get('data-chat-method') in extended_methods]
     values = percentages([sum(sentiment(p)[i] for p in with_chat) for i in range(3)])
-    out += ['<section class="ov-section" aria-labelledby="ov-sentiment">', heading('Апрель — октябрь · общая реакция аудитории', '<span id="ov-sentiment">Тональность чатов</span>', f'{len(with_chat) + len(engagement_streams)} из {len(records)} эфиров с аналитикой чата · ноябрьская реакция показана на вкладках эфиров'), '<div class="ov-sentiment">', '<div class="ov-sentiment-bars">']
+    out += ['<section class="ov-section" aria-labelledby="ov-sentiment">', heading('Апрель — октябрь · общая реакция аудитории', '<span id="ov-sentiment">Тональность чатов</span>', f'{len(with_chat) + len(engagement_streams)} из {len(records)} эфиров с аналитикой чата · результаты ноября и декабря показаны на вкладках эфиров'), '<div class="ov-sentiment">', '<div class="ov-sentiment-bars">']
     for label,color,value in zip(['Позитив','Нейтраль','Негатив'],['pos','neu','neg'],values):
         out.append(f'<div class="ov-sentiment-item"><div class="ov-sentiment-meta"><span style="color:var(--{color})">{label}</span><span style="color:var(--muted);">~{pct(value)}%</span></div><div class="ov-sentiment-track"><div style="width:{value:.1f}%;height:100%;background:var(--{color})"></div></div></div>')
     out += [f'</div><div class="ov-sentiment-context"><h3>Что означают эти доли</h3><p>Среднее процентов по {len(with_chat)} эфирам апреля–октября: каждый эфир имеет одинаковый вес. Это общая тональность чата: реакции на гостей, игру, содержание и качество эфира.</p><p>Чаты 21 апреля и 7 августа отсутствуют и не учтены. Исторические оценки за апрель–сентябрь сохранены. Для эфира 29 октября выполнены очистка и разметка сообщений. С ноября расширен учёт вовлечения; результаты по новой методике показаны на вкладках ноябрьских эфиров.</p></div></div></section>']
