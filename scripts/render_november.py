@@ -26,7 +26,7 @@ def chat_section(chat):
         out.append(f'<div class="stat-pill">{label}: <span>{fmt(value)}</span></div>')
     out += ['</div>', f'<div class="note"><strong>Как считаем:</strong> {escape(chat["methodology"])}</div>']
     chart = render_sentiment(values, fmt(sum(counts))).replace('≈', '')
-    chart = chart.replace('Позитив', 'Позитив и вовлечение').replace('Оценка тональности сообщений', 'Реакция чата: позитив и вовлечение, нейтраль, негатив')
+    chart = chart.replace('Позитив', 'Позитив и вовлечение').replace('Оценка тональности сообщений', 'Реакция чата: позитив и вовлечение, нейтрал, негатив')
     for value, count in zip(values, counts):
         chart = chart.replace(f'<span class="pct">{pct(value)}%</span>', f'<span class="pct">{pct(value)}% · {fmt(count)} сообщений</span>')
     out.append(chart)

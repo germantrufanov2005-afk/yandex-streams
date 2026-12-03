@@ -94,7 +94,7 @@ def statistics(record, date_card):
                 '<div class="cards">\n' + date_card + '\n' + '\n'.join(collaboration) + '\n</div>\n'
                 '<div class="section-label">Канал Яндекса</div>\n'
                 '<div class="cards cards-own">\n' + '\n'.join(own) + '\n</div>\n'
-                f'<div class="statistics-note">{escape(note)}</div>\n')
+                + (f'<div class="statistics-note">{escape(note)}</div>\n' if note else ''))
     heading = 'Данные стрима · Twitch и VK' if co_streams else 'Данные стрима · канал Яндекса'
     return (f'<div class="section-label">{heading}</div>\n'
             '<div class="cards">\n' + date_card + '\n' + '\n'.join(own) + '\n</div>\n')

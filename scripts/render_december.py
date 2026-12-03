@@ -29,7 +29,7 @@ def panel(record, chat, active):
             time = f'{h}:{m:02}:{s:02}' if h else f'{m}:{s:02}'
             out.append(f'<span class="raid-pill"><span class="raid-who">{escape(raid["channel"])}</span><span class="raid-num">{fmt(raid["viewers_reported_by_twitch"])}</span><span class="raid-time">{time}</span></span>')
         total = sum(r['viewers_reported_by_twitch'] for r in chat['raids'])
-        out += ['</div>', f'<p class="statistics-note">Сумма размеров рейдов по уведомлениям Twitch: {fmt(total)}. Это число не показывает уникальный приток или удержание.</p>']
+        out += ['</div>', f'<p class="statistics-note">Сумма размеров рейдов по уведомлениям Twitch: {fmt(total)}.</p>']
     out += ['<hr class="divider">', '<div class="section-label">Тональность чата · с учётом положительного контекста</div>', '<div class="stats-row">']
     for label, n in [('Всего сообщений', chat['raw_messages']), ('После фильтрации', chat['retained_messages']), ('Исключено', chat['excluded_messages'])]:
         out.append(f'<div class="stat-pill">{label}: <span>{fmt(n)}</span></div>')

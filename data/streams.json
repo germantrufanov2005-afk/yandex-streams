@@ -832,7 +832,7 @@
         "follows": 3777,
         "average": 4613
       },
-      "show_chat_unique": true,
+      "show_chat_unique": false,
       "chat_unique_label": "Авторов чата",
       "historical_collaboration_cards": [],
       "collaboration_statistics": {
@@ -892,7 +892,7 @@
         }
       },
       "views_source": "Счётчик записи Twitch на 03.12.2026, принят пользователем",
-      "statistics_note": "Просмотры приведены по публичным счётчикам полных записей на 03.12.2026. Записи включают другие сегменты эфиров; просмотры только части с YaC отдельно не выделены. Аудитории каналов могут пересекаться. Остальные показатели нашего канала взяты из таблицы команды."
+      "statistics_note": ""
     }
   ],
   "channel_followers": {

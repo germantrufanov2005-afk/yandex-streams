@@ -28,7 +28,7 @@ def chat_section(chat):
     chart = render_sentiment(values, fmt(sum(counts))).replace('≈','')
     for value, count in zip(values,counts):
         chart = chart.replace(f'<span class="pct">{pct(value)}%</span>', f'<span class="pct">{pct(value)}% · {fmt(count)} сообщений</span>')
-    out += [chart, '<div class="note"><strong>Нейтраль и вовлечение:</strong> Доля нейтральных сообщений выше, поскольку зрители активно задавали вопросы о самокатах, поисках и работе команды. Такие сообщения показывают интерес к происходящему, но без явной эмоциональной оценки относятся к нейтральным.</div>']
+    out += [chart, '<div class="note"><strong>Нейтрал и вовлечение:</strong> Доля нейтральных сообщений выше, поскольку зрители активно задавали вопросы о самокатах, поисках и работе команды. Такие сообщения показывают интерес к происходящему, но без явной эмоциональной оценки относятся к нейтральным.</div>']
     return '\n'.join(out)
 
 

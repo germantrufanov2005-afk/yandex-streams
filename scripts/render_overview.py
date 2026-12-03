@@ -101,7 +101,7 @@ def render(source):
     engagement_streams = [p for p in streams if p.attrs.get('data-chat-method') in extended_methods]
     values = percentages([sum(sentiment(p)[i] for p in with_chat) for i in range(3)])
     out += ['<section class="ov-section" aria-labelledby="ov-sentiment">', heading('Апрель — октябрь · общая реакция аудитории', '<span id="ov-sentiment">Тональность чатов</span>', f'{len(with_chat) + len(engagement_streams)} из {len(records)} эфиров с аналитикой чата · результаты ноября и декабря показаны на вкладках эфиров'), '<div class="ov-sentiment">', '<div class="ov-sentiment-bars">']
-    for label,color,value in zip(['Позитив','Нейтраль','Негатив'],['pos','neu','neg'],values):
+    for label,color,value in zip(['Позитив','Нейтрал','Негатив'],['pos','neu','neg'],values):
         out.append(f'<div class="ov-sentiment-item"><div class="ov-sentiment-meta"><span style="color:var(--{color})">{label}</span><span style="color:var(--muted);">~{pct(value)}%</span></div><div class="ov-sentiment-track"><div style="width:{value:.1f}%;height:100%;background:var(--{color})"></div></div></div>')
     out += [f'</div><div class="ov-sentiment-context"><h3>Что означают эти доли</h3><p>Среднее процентов по {len(with_chat)} эфирам апреля–октября: каждый эфир имеет одинаковый вес. Это общая тональность чата: реакции на гостей, игру, содержание и качество эфира.</p><p>Чаты 21 апреля и 7 августа отсутствуют и не учтены. Исторические оценки за апрель–сентябрь сохранены. Для эфира 29 октября выполнены очистка и разметка сообщений. С ноября расширен учёт вовлечения; результаты по новой методике показаны на вкладках ноябрьских эфиров.</p></div></div></section>']
     out += ['</div>']
