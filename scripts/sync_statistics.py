@@ -60,7 +60,10 @@ def collaboration_cards(record):
             result.append(card('Макс. общий онлайн', fmt(collaboration['peak_viewers']), 'с учётом коллабораций', highlight=True))
         for entry in recordings['entries']:
             if entry['channel'] != 'yandex':
-                result.append(card('Просмотры · ' + escape(entry['display_name']), fmt(entry['views']), 'полная запись · ' + '.'.join(reversed(recordings['checked_on'].split('-'))), highlight=True))
+                sub = ('полная запись · ' + '.'.join(reversed(recordings['checked_on'].split('-')))
+                       + f'<br><a class="co-stream-link" href="{escape(entry["url"])}" target="_blank" rel="noopener noreferrer">Смотреть запись</a>')
+                html = card('Просмотры · ' + escape(entry['display_name']), fmt(entry['views']), sub)
+                result.append(html.replace('class="card"', 'class="card collaboration-secondary"', 1))
     return result
 
 

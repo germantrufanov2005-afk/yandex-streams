@@ -129,6 +129,13 @@
     ::-webkit-scrollbar{width:6px} ::-webkit-scrollbar-track{background:transparent} ::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
     .card.highlight { border-color:var(--accent2); background:linear-gradient(135deg,rgba(124,58,237,.08),rgba(168,85,247,.04)); }
     .card.highlight .card-label { color:var(--accent3); }
+    .card.collaboration-secondary { border-color:#58416d; background:#14101d; }
+    .card.collaboration-secondary .card-label { color:#a28ab8; }
+    .card.collaboration-secondary .card-value { color:#cbbfdf; }
+    .card.collaboration-secondary:hover { border-color:#8f6aad; box-shadow:none; }
+    .co-stream-link { display:inline-block; margin-top:7px; color:#bba3d2; text-underline-offset:3px; }
+    .co-stream-link:hover { color:var(--text); }
+    .co-stream-link:focus-visible { outline:2px solid var(--accent3); outline-offset:3px; border-radius:2px; }
     .raids { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; align-items:center; }
     .raids-label { font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-right:4px; }
     .raid-pill { display:flex; align-items:center; gap:6px; background:var(--surface2); border:1px solid var(--border); border-radius:20px; padding:5px 12px; font-size:12px; color:var(--text); }
@@ -4023,9 +4030,9 @@
 <div class="card"><div class="card-label">Дата</div><div class="card-value accent" style="font-size:17px">2 декабря 2026</div><div class="card-sub">YaC Live: Яндекс в прямом эфире</div></div>
 <div class="card highlight"><div class="card-label">Просмотры (всего)</div><div class="card-value">1 678 310</div><div class="card-sub">наши 333 465 + Дипинс 266 688 + Братишкин 581 109 + T2x2 497 048</div></div>
 <div class="card highlight"><div class="card-label">Макс. общий онлайн</div><div class="card-value">28 528</div><div class="card-sub">с учётом коллабораций</div></div>
-<div class="card highlight"><div class="card-label">Просмотры · Дипинс</div><div class="card-value">266 688</div><div class="card-sub">полная запись · 03.12.2026</div></div>
-<div class="card highlight"><div class="card-label">Просмотры · Братишкин</div><div class="card-value">581 109</div><div class="card-sub">полная запись · 03.12.2026</div></div>
-<div class="card highlight"><div class="card-label">Просмотры · T2x2</div><div class="card-value">497 048</div><div class="card-sub">полная запись · 03.12.2026</div></div>
+<div class="card collaboration-secondary"><div class="card-label">Просмотры · Дипинс</div><div class="card-value">266 688</div><div class="card-sub">полная запись · 03.12.2026<br><a class="co-stream-link" href="https://www.twitch.tv/videos/2947015115" target="_blank" rel="noopener noreferrer">Смотреть запись</a></div></div>
+<div class="card collaboration-secondary"><div class="card-label">Просмотры · Братишкин</div><div class="card-value">581 109</div><div class="card-sub">полная запись · 03.12.2026<br><a class="co-stream-link" href="https://www.twitch.tv/videos/2947078626" target="_blank" rel="noopener noreferrer">Смотреть запись</a></div></div>
+<div class="card collaboration-secondary"><div class="card-label">Просмотры · T2x2</div><div class="card-value">497 048</div><div class="card-sub">полная запись · 03.12.2026<br><a class="co-stream-link" href="https://www.twitch.tv/videos/2947013915" target="_blank" rel="noopener noreferrer">Смотреть запись</a></div></div>
 </div>
 <div class="section-label">Канал Яндекса</div>
 <div class="cards cards-own">
