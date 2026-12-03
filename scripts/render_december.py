@@ -12,6 +12,25 @@ from sync_statistics import card, statistics, fmt
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def recording_views(chat):
+    snapshot = chat.get('recorded_broadcast_views')
+    if not snapshot:
+        return []
+    assert snapshot['total'] == sum(e['views'] for e in snapshot['entries'])
+    assert snapshot['partners_total'] == sum(e['views'] for e in snapshot['entries'] if e['channel'] != 'yandex')
+    date = '.'.join(reversed(snapshot['checked_on'].split('-')))
+    out = ['<hr class="divider">', '<div class="section-label" id="yac-recording-views">Просмотры записей участников</div>', '<div class="cards">',
+           card('Всего на четырёх каналах',fmt(snapshot['total']),f'публичные счётчики на {date}',highlight=True)]
+    for entry in snapshot['entries']:
+        hours,rest = divmod(entry['duration_seconds'],3600)
+        minutes = rest // 60
+        sub = f'полная запись · {hours} ч {minutes:02} мин · <a href="{escape(entry["url"])}" target="_blank" rel="noopener noreferrer" style="color:var(--accent3)">Twitch</a>'
+        out.append(card(escape(entry['display_name'])+' · запись',fmt(entry['views']),sub))
+    out += ['</div>',f'<p class="statistics-note">На трёх каналах ко-стримеров: {fmt(snapshot["partners_total"])} просмотров полных записей.</p>',
+            f'<div class="note">{escape(snapshot["note"])}</div>']
+    return out
+
+
 def panel(record, chat, active):
     assert chat['status'] == 'approved' and chat['stream_id'] == record['id']
     counts = [chat['counts'][k] for k in ['positive', 'neutral', 'negative']]
@@ -30,6 +49,7 @@ def panel(record, chat, active):
             out.append(f'<span class="raid-pill"><span class="raid-who">{escape(raid["channel"])}</span><span class="raid-num">{fmt(raid["viewers_reported_by_twitch"])}</span><span class="raid-time">{time}</span></span>')
         total = sum(r['viewers_reported_by_twitch'] for r in chat['raids'])
         out += ['</div>', f'<p class="statistics-note">Сумма размеров рейдов по уведомлениям Twitch: {fmt(total)}. Это число не показывает уникальный приток или удержание.</p>']
+    out += recording_views(chat)
     out += ['<hr class="divider">', '<div class="section-label">Тональность чата · с учётом положительного контекста</div>', '<div class="stats-row">']
     for label, n in [('Всего сообщений', chat['raw_messages']), ('После фильтрации', chat['retained_messages']), ('Исключено', chat['excluded_messages'])]:
         out.append(f'<div class="stat-pill">{label}: <span>{fmt(n)}</span></div>')
