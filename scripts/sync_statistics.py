@@ -62,6 +62,13 @@ def collaboration_cards(record):
             if entry['channel'] != 'yandex':
                 sub = ('полная запись · ' + '.'.join(reversed(recordings['checked_on'].split('-')))
                        + f'<br><a class="co-stream-link" href="{escape(entry["url"])}" target="_blank" rel="noopener noreferrer">Смотреть запись</a>')
+                analytics = next((p for p in collaboration.get('partner_analytics', []) if p['channel'] == entry['channel']), None)
+                if analytics:
+                    sub += '<div class="co-stream-stats"><div class="co-stream-stats-title">Прямой эфир · 2 декабря</div>'
+                    for label, key in [('Просмотры', 'live_views'), ('Уник. зрители', 'unique_viewers'), ('Ср. онлайн', 'average_viewers'), ('Пик онлайна', 'peak_viewers'), ('Новые фолловеры', 'new_followers')]:
+                        sub += f'<div class="co-stream-stat"><span>{label}</span><strong>{fmt(analytics[key])}</strong></div>'
+                    hours, minutes = divmod(analytics['duration_minutes'], 60)
+                    sub += f'<div class="co-stream-stat"><span>Длительность</span><strong>{hours} ч {minutes:02} мин</strong></div></div>'
                 html = card('Просмотры · ' + escape(entry['display_name']), fmt(entry['views']), sub)
                 result.append(html.replace('class="card"', 'class="card collaboration-secondary"', 1))
     return result
