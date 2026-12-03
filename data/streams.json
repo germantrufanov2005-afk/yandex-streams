@@ -889,48 +889,7 @@
           "yac_segment_views": null,
           "unique_reach": null,
           "note": "Счётчики относятся к полным записям. У Братишкина 11-часовая запись включает GTA 6 после YaC. Просмотры только сегментов YaC отдельно не выделены; аудитории каналов могут пересекаться. Счётчик записи Яндекса показан отдельно от просмотров прямого эфира по таблице команды."
-        },
-        "partner_analytics": [
-          {
-            "channel": "deepins02",
-            "display_name": "Дипинс",
-            "date": "2026-12-02",
-            "live_views": 226495,
-            "unique_viewers": 112646,
-            "average_viewers": 10129,
-            "peak_viewers": 13281,
-            "new_followers": 998,
-            "duration_minutes": 133,
-            "scope": "full_broadcast_on_date",
-            "source": "Отчёт Twitch за 02.12.2026, приложенный к таблице агентства"
-          },
-          {
-            "channel": "bratishkinoff",
-            "display_name": "Братишкин",
-            "date": "2026-12-02",
-            "live_views": 543689,
-            "unique_viewers": 289556,
-            "average_viewers": 10473,
-            "peak_viewers": 14552,
-            "new_followers": 1724,
-            "duration_minutes": 660,
-            "scope": "full_broadcast_on_date",
-            "source": "Отчёт Twitch за 02.12.2026, приложенный к таблице агентства"
-          },
-          {
-            "channel": "t2x2",
-            "display_name": "T2x2",
-            "date": "2026-12-02",
-            "live_views": 424952,
-            "unique_viewers": 211612,
-            "average_viewers": 8750,
-            "peak_viewers": 10906,
-            "new_followers": 1501,
-            "duration_minutes": 255,
-            "scope": "full_broadcast_on_date",
-            "source": "Отчёт Twitch за 02.12.2026, приложенный к таблице агентства"
-          }
-        ]
+        }
       },
       "views_source": "Счётчик записи Twitch на 03.12.2026, принят пользователем",
       "statistics_note": ""
