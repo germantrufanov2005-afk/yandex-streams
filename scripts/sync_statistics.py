@@ -4,6 +4,7 @@ Run with --write to update index.html. Without it, check synchronization.
 Historical chat analysis and editorial feedback are left intact.
 """
 import argparse
+from html import escape
 import json
 from pathlib import Path
 import re
@@ -31,7 +32,7 @@ def card(label, value, sub=None, highlight=False):
 
 
 def collaboration_cards(record):
-    """Preserve every historical card; refresh views with the channel source."""
+    """Render structured collaborations and preserve historical card markup."""
     result = []
     for html in record['historical_collaboration_cards']:
         node = Parser(html).root.find('card')[0]
@@ -49,6 +50,17 @@ def collaboration_cards(record):
             html = re.sub(r'наши\s+\d[\d ]*(?=\+)',
                           'наши ' + fmt(record['own']['views']) + ' ', html, count=1)
         result.append(html)
+    collaboration = record.get('collaboration_statistics', {})
+    recordings = collaboration.get('recording_views')
+    if recordings:
+        assert recordings['total'] == sum(e['views'] for e in recordings['entries'])
+        breakdown = ' + '.join(('наши' if e['channel'] == 'yandex' else escape(e['display_name'])) + ' ' + fmt(e['views']) for e in recordings['entries'])
+        result.append(card('Просмотры (всего)', fmt(recordings['total']), breakdown, highlight=True))
+        if collaboration.get('peak_viewers') is not None:
+            result.append(card('Макс. общий онлайн', fmt(collaboration['peak_viewers']), 'с учётом коллабораций', highlight=True))
+        for entry in recordings['entries']:
+            if entry['channel'] != 'yandex':
+                result.append(card('Просмотры · ' + escape(entry['display_name']), fmt(entry['views']), 'полная запись · ' + '.'.join(reversed(recordings['checked_on'].split('-'))), highlight=True))
     return result
 
 
@@ -68,16 +80,18 @@ def statistics(record, date_card):
         own[0] = card('Просмотры (всего)', fmt(total), ' + '.join(breakdown))
     if record['show_chat_unique'] and record['own']['chat_unique'] is not None:
         own.append(card(record.get('chat_unique_label', 'Уник. зрители (чат)'), fmt(record['own']['chat_unique'])))
-    if collaboration_peak is not None:
+    if collaboration_peak is not None and not record.get('collaboration_statistics', {}).get('recording_views'):
         own.append(card('Пиковый онлайн с коллаборациями', fmt(collaboration_peak), 'по отчёту Twitch', highlight=True))
     if collaboration:
+        note = record.get('statistics_note',
+                          'Общие показатели учитывают коллаборацию. '
+                          'Уникальные зрители разных каналов могут пересекаться, а пики онлайна — приходиться на разное время. '
+                          'Показатели канала Яндекса приведены отдельно по сводной таблице.')
         return ('<div class="section-label">Данные стрима</div>\n'
                 '<div class="cards">\n' + date_card + '\n' + '\n'.join(collaboration) + '\n</div>\n'
                 '<div class="section-label">Канал Яндекса</div>\n'
                 '<div class="cards cards-own">\n' + '\n'.join(own) + '\n</div>\n'
-                '<div class="statistics-note">Общие показатели учитывают коллаборацию. '
-                'Уникальные зрители разных каналов могут пересекаться, а пики онлайна — приходиться на разное время. '
-                'Показатели канала Яндекса приведены отдельно по сводной таблице.</div>\n')
+                f'<div class="statistics-note">{escape(note)}</div>\n')
     heading = 'Данные стрима · Twitch и VK' if co_streams else 'Данные стрима · канал Яндекса'
     return (f'<div class="section-label">{heading}</div>\n'
             '<div class="cards">\n' + date_card + '\n' + '\n'.join(own) + '\n</div>\n')

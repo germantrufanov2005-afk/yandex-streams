@@ -823,7 +823,7 @@
       "source_checked_on": "2026-12-03",
       "title": "YaC Live: Яндекс в прямом эфире",
       "own": {
-        "views": 306515,
+        "views": 333465,
         "unique": 185216,
         "chat_unique": 2379,
         "minutes": 1670000,
@@ -838,8 +838,61 @@
       "collaboration_statistics": {
         "peak_viewers": 28528,
         "scope": "with_collaborations",
-        "source": "Отчёт Twitch, предоставленный командой 03.12.2026"
-      }
+        "source": "Отчёт Twitch, предоставленный командой 03.12.2026",
+        "recording_views": {
+          "checked_on": "2026-12-03",
+          "scope": "public_full_broadcast_recording_counters",
+          "entries": [
+            {
+              "channel": "yandex",
+              "display_name": "Яндекс",
+              "vod_id": "2946990063",
+              "url": "https://www.twitch.tv/videos/2946990063",
+              "title": "YaC Live: Яндекс в прямом эфире",
+              "created_at": "2026-12-02T11:00:14Z",
+              "duration_seconds": 21596,
+              "views": 333465
+            },
+            {
+              "channel": "deepins02",
+              "display_name": "Дипинс",
+              "vod_id": "2947015115",
+              "url": "https://www.twitch.tv/videos/2947015115",
+              "title": "[YaC смотрим умности] | !winline !tg",
+              "created_at": "2026-12-02T11:59:18Z",
+              "duration_seconds": 8053,
+              "views": 266688
+            },
+            {
+              "channel": "bratishkinoff",
+              "display_name": "Братишкин",
+              "vod_id": "2947078626",
+              "url": "https://www.twitch.tv/videos/2947078626",
+              "title": "🚨 YAC 2026 // ЧТО ПОКАЖУТ НОВОГО  // ПОСЛЕ ИДЕМ В ГТА 6",
+              "created_at": "2026-12-02T13:53:21Z",
+              "duration_seconds": 39600,
+              "views": 581109
+            },
+            {
+              "channel": "t2x2",
+              "display_name": "T2x2",
+              "vod_id": "2947013915",
+              "url": "https://www.twitch.tv/videos/2947013915",
+              "title": "༼ ºل͟º༼ ºل͟º( ͡° ͜ʖ ͡°)ºل͟º ༽ºل͟º ༽ | Тг: t.me/t2xtwitch",
+              "created_at": "2026-12-02T11:56:58Z",
+              "duration_seconds": 15336,
+              "views": 497048
+            }
+          ],
+          "total": 1678310,
+          "partners_total": 1344845,
+          "yac_segment_views": null,
+          "unique_reach": null,
+          "note": "Счётчики относятся к полным записям. У Братишкина 11-часовая запись включает GTA 6 после YaC. Просмотры только сегментов YaC отдельно не выделены; аудитории каналов могут пересекаться. Счётчик записи Яндекса показан отдельно от просмотров прямого эфира по таблице команды."
+        }
+      },
+      "views_source": "Счётчик записи Twitch на 03.12.2026, принят пользователем",
+      "statistics_note": "Просмотры приведены по публичным счётчикам полных записей на 03.12.2026. Записи включают другие сегменты эфиров; просмотры только части с YaC отдельно не выделены. Аудитории каналов могут пересекаться. Остальные показатели нашего канала взяты из таблицы команды."
     }
   ],
   "channel_followers": {
