@@ -893,6 +893,32 @@
       },
       "views_source": "Счётчик записи Twitch на 03.12.2026, принят пользователем",
       "statistics_note": ""
+    },
+    {
+      "id": "sheet-row-44",
+      "group": "group-dec",
+      "display_date": "17 декабря 2026",
+      "sheet_date": "2026-12-17",
+      "sheet_row": 44,
+      "source_checked_on": "2026-12-21",
+      "title": "День Курьера",
+      "video_url": "https://www.twitch.tv/videos/2961166186",
+      "own": {
+        "views": 12476,
+        "unique": 9120,
+        "chat_unique": 215,
+        "minutes": 61575,
+        "peak": 1078,
+        "duration": 144,
+        "follows": 87,
+        "average": 428
+      },
+      "show_chat_unique": true,
+      "chat_unique_label": "Авторов чата",
+      "historical_collaboration_cards": [],
+      "views_source": "Счётчик полной записи Twitch, проверен 21.12.2026",
+      "live_views_from_sheet": 11296,
+      "views_source_note": "В карточке показаны 12 476 просмотров полной записи Twitch на 21.12.2026. В таблице команды для прямой трансляции указано 11 296 просмотров."
     }
   ],
   "channel_followers": {
