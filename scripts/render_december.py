@@ -17,10 +17,11 @@ def panel(record, chat, active):
     counts = [chat['counts'][k] for k in ['positive', 'neutral', 'negative']]
     assert sum(counts) == chat['retained_messages'] == chat['raw_messages'] - chat['excluded_messages']
     title = escape(record['title'])
+    description = escape(chat.get('description', 'Продукты и технологии Яндекса, вопросы пользователей и открытый диалог с командами сервисов.'))
     date = card('Дата', record['display_date'], title).replace('class="card-value"', 'class="card-value accent" style="font-size:17px"', 1)
     out = [f'<div class="panel{" active" if active else ""}" data-chat-exact="true" data-chat-method="positive-context">',
            statistics(record, date).rstrip(), '<hr class="divider">',
-           f'<div class="note"><strong>{title}.</strong> Продукты и технологии Яндекса, вопросы пользователей и открытый диалог с командами сервисов. <a href="{escape(chat["url"])}" target="_blank" rel="noopener noreferrer" style="color:var(--accent3)">Смотреть запись ↗</a></div>']
+           f'<div class="note"><strong>{title}.</strong> {description} <a href="{escape(chat["url"])}" target="_blank" rel="noopener noreferrer" style="color:var(--accent3)">Смотреть запись ↗</a></div>']
     if chat['raids']:
         out.append(f'<div class="raids"><span class="raids-label">Рейды · {len(chat["raids"])}</span>')
         for raid in chat['raids']:
@@ -47,11 +48,26 @@ def panel(record, chat, active):
     for quote in chat['quotes']:
         sign = {'pos': '+', 'neu': '○', 'neg': '−'}[quote['label']]
         out.append(f'<div class="q-card"><span class="q-badge {quote["label"]}">{sign}</span>{escape(quote["text"])}<div class="q-source">{escape(quote["caption"])}</div></div>')
-    out += ['</div>', '<div class="feedback"><div class="feedback-title">Обратная связь команды</div>']
-    out += [f'<p>{escape(p)}</p>' for p in chat['feedback']]
+    if chat['feedback']:
+        out += ['</div>', '<div class="feedback"><div class="feedback-title">Обратная связь команды</div>']
+        out += [f'<p>{escape(p)}</p>' for p in chat['feedback']]
     out += ['</div>', '<details class="note"><summary>Источники и сверка показателей</summary>']
     out += [f'<p>{escape(p)}</p>' for p in chat['source_notes']]
     out += ['</details>', '</div>']
+    return '\n'.join(out)
+
+
+def pending_panel(record, active):
+    title = escape(record['title'])
+    date = card('Дата', record['display_date'], title).replace('class="card-value"', 'class="card-value accent" style="font-size:17px"', 1)
+    out = [f'<div class="panel{" active" if active else ""}" data-chat-pending="true">',
+           statistics(record, date).rstrip(),
+           '<hr class="divider">',
+           '<div class="note"><strong>Разбор чата ещё не добавлен.</strong> Тональность и примеры пока не опубликованы; блок обратной связи команды для этого эфира в источнике не найден. '
+           f'<a href="{escape(record["video_url"])}" target="_blank" rel="noopener noreferrer" style="color:var(--accent3)">Смотреть запись ↗</a></div>']
+    if record.get('views_source_note'):
+        out.append(f'<p class="statistics-note">{escape(record["views_source_note"])}</p>')
+    out.append('</div>')
     return '\n'.join(out)
 
 
@@ -66,8 +82,15 @@ def render(source):
         out.append(f'<button class="tab{" active" if i == 0 else ""}" onclick="switchTab(\'dec\',{i})">{escape(label)} · {escape(record["title"])}</button>')
     out.append('</div>')
     for i, record in enumerate(records):
-        chat = json.loads((ROOT / f'data/stream-{record["sheet_date"]}.json').read_text())
-        out.append(panel(record, chat, i == 0))
+        chat_path = ROOT / f'data/stream-{record["sheet_date"]}.json'
+        if chat_path.exists():
+            chat = json.loads(chat_path.read_text())
+        else:
+            chat = None
+        if chat and chat.get('status') == 'approved':
+            out.append(panel(record, chat, i == 0))
+        else:
+            out.append(pending_panel(record, i == 0))
     out.append('</div>')
     old = groups(source)['group-dec']
     source = source[:old.start] + '\n'.join(out) + source[old.end:]
@@ -75,7 +98,8 @@ def render(source):
     source, n = re.subn(r'(onclick="switchMonth\(\'dec\'\)">)[^<]+', lambda m:m[1] + f'Декабрь · {label}', source)
     assert n == 1
     count = len(data['records']) + len(pending_records())
-    return re.sub(r'Мониторинг Twitch-трансляций · \d+ стрим\w*', f'Мониторинг Twitch-трансляций · {count} стримов', source)
+    noun = "стрим" if count%10 == 1 and count%100 != 11 else "стрима" if count%10 in (2,3,4) and count%100 not in (12,13,14) else "стримов"
+    return re.sub(r'Мониторинг Twitch-трансляций · \d+ стрим\w*', f'Мониторинг Twitch-трансляций · {count} {noun}', source)
 
 
 if __name__ == '__main__':

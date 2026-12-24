@@ -919,12 +919,66 @@
       "views_source": "Счётчик полной записи Twitch, проверен 21.12.2026",
       "live_views_from_sheet": 11296,
       "views_source_note": "В карточке показаны 12 476 просмотров полной записи Twitch на 21.12.2026. В таблице команды для прямой трансляции указано 11 296 просмотров."
+    },
+    {
+      "id": "twitch-2965941275",
+      "group": "group-dec",
+      "display_date": "22 декабря 2026",
+      "sheet_date": "2026-12-22",
+      "sheet_row": null,
+      "source_checked_on": "2026-12-24",
+      "title": "Станция BORK и умный дом",
+      "video_url": "https://www.twitch.tv/videos/2965941275",
+      "own": {
+        "views": 26808,
+        "unique": 17489,
+        "chat_unique": 184,
+        "minutes": null,
+        "peak": 2123,
+        "duration": 139,
+        "follows": 220,
+        "average": 930.2,
+        "subscriptions": 0
+      },
+      "show_chat_unique": true,
+      "chat_unique_label": "Участники чата",
+      "historical_collaboration_cards": [],
+      "views_source": "Счётчик записи Twitch на 24.12.2026",
+      "views_pending": false,
+      "statistics_source": "Отчёт Twitch"
+    },
+    {
+      "id": "twitch-2967641666",
+      "group": "group-dec",
+      "display_date": "24 декабря 2026",
+      "sheet_date": "2026-12-24",
+      "sheet_row": null,
+      "source_checked_on": "2026-12-24",
+      "title": "Новогодний стол с Лавкой",
+      "video_url": "https://www.twitch.tv/videos/2967641666",
+      "own": {
+        "views": 71,
+        "unique": 19667,
+        "chat_unique": 233,
+        "minutes": null,
+        "peak": 928,
+        "duration": 128,
+        "follows": 244,
+        "average": 456.5,
+        "subscriptions": 21
+      },
+      "show_chat_unique": true,
+      "chat_unique_label": "Участники чата",
+      "historical_collaboration_cards": [],
+      "views_source": "Счётчик записи Twitch на 24.12.2026",
+      "views_pending": true,
+      "statistics_source": "Отчёт Twitch"
     }
   ],
   "channel_followers": {
-    "value": 24527,
-    "as_of": "2026-10-23",
+    "value": 28939,
+    "as_of": "2026-12-19",
     "approximate": true,
-    "source": "Данные команды"
+    "source": "StreamMetrix, период 13–19.12.2026"
   }
 }

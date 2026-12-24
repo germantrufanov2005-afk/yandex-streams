@@ -21,7 +21,7 @@ OWN_LABELS = [
 
 
 def fmt(value):
-    return f'{value:,}'.replace(',', ' ')
+    return f'{value:,}'.replace(',', ' ').replace('.', ',')
 
 
 def card(label, value, sub=None, highlight=False):
@@ -72,7 +72,11 @@ def statistics(record, date_card):
     collaboration_peak = record.get('collaboration_statistics', {}).get('peak_viewers')
     own = [card(label + (' (наш канал)' if (key == 'average' and collaboration) or (key == 'peak' and collaboration_peak) else ''),
                 fmt(record['own'][key]) + (' мин' if key == 'duration' else ''))
-           for key, label in OWN_LABELS]
+           for key, label in OWN_LABELS if record['own'].get(key) is not None]
+    if record.get('views_pending'):
+        own[0] = card('Просмотры записи', fmt(record['own']['views']), 'предварительно · 24.12')
+    if record['own'].get('subscriptions') is not None:
+        own.append(card('Новые подписки', fmt(record['own']['subscriptions'])))
     co_streams = record.get('co_stream_views', [])
     if co_streams:
         assert OWN_LABELS[0][0] == 'views'
